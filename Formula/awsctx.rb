@@ -1,8 +1,8 @@
 class Awsctx < Formula
   desc "Switch AWS profiles in your current shell"
   homepage "https://github.com/avosepp/awsctx"
-  url "https://github.com/avosepp/awsctx/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "0a23fc436b3fdb0a881a0e97fa607f96d3c7d809573f31c76b2f9656c22aece9"
+  url "https://github.com/avosepp/awsctx/archive/refs/tags/v1.2.0.tar.gz"
+  sha256 "77a749d8478ebc18ab658007c5aed31b4f59ae8ca8b751a1a8d191effa066a5e"
   license "MIT"
 
   depends_on "fzf"
@@ -32,5 +32,8 @@ class Awsctx < Formula
   test do
     output = shell_output("bash -c 'source #{pkgshare}/awsctx.sh && awsctx -' 2>&1", 2)
     assert_match "No previous context", output
+
+    output = shell_output("bash -c 'source #{pkgshare}/awsctx.sh && awsctx --version'")
+    assert_equal "awsctx #{version}", output.strip
   end
 end
