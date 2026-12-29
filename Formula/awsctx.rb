@@ -1,8 +1,8 @@
 class Awsctx < Formula
   desc "Switch AWS profiles in your current shell"
   homepage "https://github.com/avosepp/awsctx"
-  url "https://github.com/avosepp/awsctx/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "77a749d8478ebc18ab658007c5aed31b4f59ae8ca8b751a1a8d191effa066a5e"
+  url "https://github.com/avosepp/awsctx/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "5dd7c782cfaa94d467c349a005da15a127ff3eeec59ec419b7e136ecd525faa0"
   license "MIT"
 
   depends_on "fzf"
