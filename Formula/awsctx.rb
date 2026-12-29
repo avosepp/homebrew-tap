@@ -1,8 +1,8 @@
 class Awsctx < Formula
   desc "Switch AWS profiles in your current shell"
   homepage "https://github.com/avosepp/awsctx"
-  url "https://github.com/avosepp/awsctx/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "32bb1e1ec21cb18ff5fb15c0e5c82a894f20d64dc388598240d245e340f10780"
+  url "https://github.com/avosepp/awsctx/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "f8a775c2084d8956f8f487b8a90840ca18db44d40c44810f57ec10705da85bd1"
   license "MIT"
 
   depends_on "fzf"
@@ -11,13 +11,17 @@ class Awsctx < Formula
     pkgshare.install "awsctx" => "awsctx.sh"
     zsh_completion.install "_awsctx"
     bash_completion.install "bash_completion.sh" => "awsctx"
+    fish_function.install "fish/functions/awsctx.fish"
+    fish_completion.install "fish/completions/awsctx.fish"
   end
 
   def caveats
     <<~EOS
       awsctx is a shell function, so your shell has to load it.
-      Add this to your ~/.zshrc or ~/.bashrc:
+      For zsh or bash, add this to your ~/.zshrc or ~/.bashrc:
         source #{opt_pkgshare}/awsctx.sh
+
+      Homebrew's fish loads it automatically.
 
       It also needs the AWS CLI. If you don't have it:
         brew install awscli
