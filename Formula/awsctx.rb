@@ -1,8 +1,8 @@
 class Awsctx < Formula
   desc "Switch AWS profiles in your current shell"
   homepage "https://github.com/avosepp/awsctx"
-  url "https://github.com/avosepp/awsctx/archive/refs/tags/v1.0.0.tar.gz"
-  sha256 "f8a775c2084d8956f8f487b8a90840ca18db44d40c44810f57ec10705da85bd1"
+  url "https://github.com/avosepp/awsctx/archive/refs/tags/v1.1.0.tar.gz"
+  sha256 "0a23fc436b3fdb0a881a0e97fa607f96d3c7d809573f31c76b2f9656c22aece9"
   license "MIT"
 
   depends_on "fzf"
@@ -13,6 +13,7 @@ class Awsctx < Formula
     bash_completion.install "bash_completion.sh" => "awsctx"
     fish_function.install "fish/functions/awsctx.fish"
     fish_completion.install "fish/completions/awsctx.fish"
+    man1.install "man/awsctx.1"
   end
 
   def caveats
